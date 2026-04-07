@@ -53,3 +53,28 @@ Respuesta exitosa (ejemplo):
 ```
 
 
+
+
+
+
+
+
+
+# Solución de Errores: Incompatibilidad entre Passlib y Bcrypt
+
+## El Problema
+Al intentar levantar el servidor con Uvicorn, la terminal detiene la ejecución y arroja el siguiente error:
+> `(trapped) error reading bcrypt version`
+
+**Causa técnica:**
+Ocurre por un choque de versiones entre librerías. Al instalar la dependencia mediante `passlib[bcrypt]`, el gestor de paquetes (`pip`) descarga automáticamente la versión más reciente del algoritmo `bcrypt` (versión 4.0 o superior). El problema radica en que la librería `passlib` no ha recibido actualizaciones recientes y no es compatible con el motor interno de las versiones 4.x de bcrypt, provocando un colapso en el inicio de la aplicación.
+
+## 🛠️ La Solución
+Para resolver este conflicto, es necesario hacer un *downgrade* (bajar la versión) de `bcrypt` a una versión específica con la que `passlib` sí pueda interactuar correctamente (la versión `3.2.2`), la cual sigue siendo segura para el manejo de credenciales.
+
+### Pasos para replicar la solución:
+
+1. **Detener el servidor:** Si el proceso quedó colgado, presiona `Ctrl + C` en la terminal.
+2. **Forzar la versión de bcrypt:** Con el entorno virtual activado, ejecuta:
+   ```bash
+   pip install bcrypt==3.2.2
