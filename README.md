@@ -52,4 +52,4 @@ Respuesta exitosa (ejemplo):
 {"success":true,"message":"Login successful","user":{"id":1,"username":"alice"}}
 ```
 
-Nota de seguridad: Este ejemplo es para aprendizaje. En producción asegúrate de usar prácticas fuertes (almacenamiento seguro de contraseñas, validación, rate limiting, HTTPS, etc.).
+
